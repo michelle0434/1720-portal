@@ -1,0 +1,52 @@
+/* ==========================================================
+   larger.css: my media queries for wider screens.
+   ========================================================== */
+
+/* Tablets and up (640px) */
+@media screen and (min-width: 40em) {
+
+  /* Hide the hamburger and show my nav as a row of tabs */
+  #menu {
+    display: none;
+  }
+
+  #nav,
+  #nav.open {
+    display: flex;
+    flex-direction: row;
+  }
+
+  #nav a {
+    border-top: none;
+    border-left: 1px solid var(--line);
+    padding: 0.75rem 2rem;
+  }
+
+  #nav a:last-child {
+    border-right: 1px solid var(--line);
+  }
+
+  /* Side by side: About Me on the left, Mug Shot on the right */
+  .about {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+
+  /* Two cards per row */
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Laptops and up (1024px): three cards per row and a max width */
+@media screen and (min-width: 64em) {
+  header,
+  main {
+    max-width: 75rem;
+    margin: 0 auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
