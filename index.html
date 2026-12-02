@@ -4,34 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michelle Gutierrez Portal | 1720</title>
+  <meta name="description" content="My DWDD 1720 portal: a home for every web development assignment I build this semester.">
 
-  <!-- Page title -->
-  <title>Michelle Gutierrez | DWDD 1720 Portal</title>
-  <meta name="description" content="Michelle Gutierrez's DWDD 1720 portal: a home for every web development assignment I build this semester.">
-  <meta name="author" content="Michelle Gutierrez">
-
-  <!-- Google Font: Lato -->
+  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96">
-  <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
-  <link rel="shortcut icon" href="images/favicon/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="1720 Portal">
-  <link rel="manifest" href="images/favicon/site.webmanifest">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/1720-portal/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/1720-portal/favicon.svg">
+  <link rel="shortcut icon" href="/1720-portal/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/1720-portal/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Portal">
+  <link rel="manifest" href="/1720-portal/site.webmanifest">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Michelle Gutierrez | DWDD 1720 Portal">
-  <meta property="og:description" content="A home for every web development assignment I build in DWDD 1720.">
+  <meta property="og:title" content="Michelle Gutierrez Portal | 1720">
+  <meta property="og:description" content="My DWDD 1720 portal: a home for every web development assignment I build this semester.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://michelle0434.github.io/1720-portal/">
   <meta property="og:image" content="https://michelle0434.github.io/1720-portal/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Michelle Gutierrez's DWDD 1720 Portal">
+  <meta property="og:image:alt" content="Michelle Gutierrez Portal">
+  <meta property="og:logo" content="https://michelle0434.github.io/1720-portal/images/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Style sheets -->
@@ -40,157 +38,130 @@
   <link rel="stylesheet" href="styles/larger.css">
 
   <!-- Scripts -->
-  <script src="scripts/hamburger.js" defer></script>
-  <script src="scripts/date.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/year.js" defer></script>
 </head>
 
 <body>
+  <!-- Header -->
   <header>
-    <a class="brand" href="index.html">
-      <!-- Logo -->
-      <img src="images/logo.svg" alt="MG ticket logo" width="101" height="56">
-      <span class="site-title">Michelle's 1720 Portal</span>
-    </a>
-
-    <!-- Hamburger menu (icon set in CSS) -->
-    <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"></button>
-
-    <!-- Navigation -->
-    <nav id="nav">
-      <a href="#about" class="active">About Me</a>
-      <a href="#mugshot">Mug Shot</a>
-      <a href="#assignments">Assignments</a>
-    </nav>
+    <img src="images/logo.svg" alt="MG ticket logo" width="101" height="56">
+    <span>Michelle Gutierrez</span>
+    <button id="hamburger" class="hamburger" aria-label="nav link button"></button>
   </header>
 
+  <!-- Navigation -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#mug">Mug Shot</a></li>
+      <li><a href="#assign">Assignments</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
   <main>
-    <!-- Page heading -->
     <h1>Portal Page</h1>
 
-    <!-- About me and photo -->
-    <div class="about">
-      <section id="about" class="box purpose">
-        <h2>About Me</h2>
+    <!-- About me and mug shot -->
+    <div class="sbs">
+      <section>
+        <h2 id="about">About Me</h2>
         <p>Hi, my name is Michelle Gutierrez, and I am a student at Utah Valley University. My major is Web Design
           &amp; Development, and I am completing a digital marketing minor. As my LinkedIn bio says, I am (an
           aspiring) Web/Product Designer, I have many, many hobbies, and sometimes I am a digital marketer.</p>
       </section>
-
-      <section id="mugshot" class="box photo">
-        <h2>Mug Shot</h2>
-        <img src="images/profile.webp" alt="Portrait of Michelle Gutierrez" width="600" height="750">
+      <section>
+        <h2 id="mug">Mug Shot</h2>
+        <img src="images/selfie.jpg" alt="Michelle selfie" width="600" height="450" loading="lazy">
       </section>
     </div>
 
     <!-- Assignment cards -->
-    <section id="assignments">
-      <h2 class="section-title">Assignments</h2>
-      <div class="cards">
-      <article class="card">
-        <img src="images/unit01.webp" alt="Screenshot of Unit 01 My Portal" width="600" height="400" loading="lazy">
-        <h3>Unit 01: My Portal</h3>
+    <div class="cards" id="assign">
+      <section>
+        <h2>Unit 01: My Portal</h2>
+        <img src="images/unit01.webp" alt="Unit 01 My Portal" width="600" height="400" loading="lazy">
         <p>A responsive portfolio page that links to every assignment in this course.</p>
         <a href="index.html">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit02.webp" alt="Screenshot of Unit 02 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 02: Coming Soon</h3>
+      </section>
+      <section>
+        <h2>Unit 02: Coming Soon</h2>
+        <img src="images/unit02.webp" alt="Unit 02 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit03.webp" alt="Screenshot of Unit 03 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 03: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 03: Coming Soon</h2>
+        <img src="images/unit03.webp" alt="Unit 03 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit04.webp" alt="Screenshot of Unit 04 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 04: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 04: Coming Soon</h2>
+        <img src="images/unit04.webp" alt="Unit 04 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit05.webp" alt="Screenshot of Unit 05 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 05: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 05: Coming Soon</h2>
+        <img src="images/unit05.webp" alt="Unit 05 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit06.webp" alt="Screenshot of Unit 06 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 06: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 06: Coming Soon</h2>
+        <img src="images/unit06.webp" alt="Unit 06 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit07.webp" alt="Screenshot of Unit 07 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 07: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 07: Coming Soon</h2>
+        <img src="images/unit07.webp" alt="Unit 07 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit08.webp" alt="Screenshot of Unit 08 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 08: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 08: Coming Soon</h2>
+        <img src="images/unit08.webp" alt="Unit 08 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit09.webp" alt="Screenshot of Unit 09 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 09: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 09: Coming Soon</h2>
+        <img src="images/unit09.webp" alt="Unit 09 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit10.webp" alt="Screenshot of Unit 10 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 10: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 10: Coming Soon</h2>
+        <img src="images/unit10.webp" alt="Unit 10 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit11.webp" alt="Screenshot of Unit 11 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 11: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 11: Coming Soon</h2>
+        <img src="images/unit11.webp" alt="Unit 11 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-
-      <article class="card">
-        <img src="images/unit12.webp" alt="Screenshot of Unit 12 Coming Soon" width="600" height="400" loading="lazy">
-        <h3>Unit 12: Coming Soon</h3>
+        <a href="#assign">View the Assignment</a>
+      </section>
+      <section>
+        <h2>Unit 12: Coming Soon</h2>
+        <img src="images/unit12.webp" alt="Unit 12 coming soon" width="600" height="400" loading="lazy">
         <p>I will add this assignment once I finish it.</p>
-        <a href="#assignments">View the Assignment</a>
-      </article>
-      </div>
-    </section>
+        <a href="#assign">View the Assignment</a>
+      </section>
+    </div>
   </main>
 
-  <footer id="contact">
-    <h2>Connect With Me</h2>
-    <!-- Social media -->
-    <div class="social">
-      <a href="https://www.linkedin.com/in/michelle-gtz/" target="_blank" rel="noopener">
-        <img src="images/linkedin.svg" alt="LinkedIn" width="32" height="32">
-      </a>
-      <a href="https://github.com/michelle0434" target="_blank" rel="noopener">
-        <img src="images/github.svg" alt="GitHub" width="32" height="32">
-      </a>
-      <a href="https://www.instagram.com/ovo.michellee/" target="_blank" rel="noopener">
-        <img src="images/instagram.svg" alt="Instagram" width="32" height="32">
-      </a>
-      <a href="https://pin.it/4OEB1KKZY" target="_blank" rel="noopener">
-        <img src="images/pinterest.svg" alt="Pinterest" width="32" height="32">
-      </a>
-    </div>
-    <!-- Footer year -->
+  <!-- Footer -->
+  <footer>
+    <section class="social">
+      <a href="https://www.linkedin.com/in/michelle-gtz/" target="_blank"><img src="images/icon-linkedin.svg" alt="LinkedIn" width="16" height="16"></a>
+      <a href="https://github.com/michelle0434" target="_blank"><img src="images/icon-github.svg" alt="GitHub" width="16" height="16"></a>
+      <a href="https://www.instagram.com/ovo.michellee/" target="_blank"><img src="images/icon-instagram.svg" alt="Instagram" width="16" height="16"></a>
+      <a href="https://pin.it/4OEB1KKZY" target="_blank"><img src="images/icon-pinterest.svg" alt="Pinterest" width="16" height="16"></a>
+    </section>
     <p>&copy; <span id="currentyear"></span> Michelle Gutierrez | Utah Valley University</p>
   </footer>
 </body>

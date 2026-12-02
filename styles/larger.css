@@ -1,52 +1,47 @@
-/* ==========================================================
-   larger.css: my media queries for wider screens.
-   ========================================================== */
+@media screen and (min-width: 40rem) {
 
-/* Tablets and up (640px) */
-@media screen and (min-width: 40em) {
+  /* ==========================================
+     Navigation
+     ========================================== */
+  nav {
+    display: block;
+  }
 
-  /* Hide the hamburger and show my nav as a row of tabs */
-  #menu {
+  nav ul {
+    display: flex;
+    margin-left: 10px;
+  }
+
+  nav a {
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 0.6rem 20px;
+  }
+
+  nav li:last-child a {
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  /* ==========================================
+     Hamburger
+     ========================================== */
+  .hamburger {
     display: none;
   }
 
-  #nav,
-  #nav.open {
-    display: flex;
-    flex-direction: row;
-  }
-
-  #nav a {
-    border-top: none;
-    border-left: 1px solid var(--line);
-    padding: 0.75rem 2rem;
-  }
-
-  #nav a:last-child {
-    border-right: 1px solid var(--line);
-  }
-
-  /* Side by side: About Me on the left, Mug Shot on the right */
-  .about {
+  /* ==========================================
+     Main
+     ========================================== */
+  .sbs {
+    display: grid;
     grid-template-columns: 2fr 1fr;
-    align-items: start;
+    column-gap: 20px;
   }
 
-  /* Two cards per row */
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Laptops and up (1024px): three cards per row and a max width */
-@media screen and (min-width: 64em) {
   header,
-  main {
-    max-width: 75rem;
+  nav,
+  main,
+  footer {
+    max-width: 1200px;
     margin: 0 auto;
-  }
-
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
   }
 }

@@ -1,237 +1,235 @@
-/* ==========================================================
-   small.css: my mobile-first styles for every screen size.
-   ========================================================== */
-
-/* My color palette. I use --ink for all text so it has enough contrast. */
-:root {
-  --ink: #2b2340;          /* text */
-  --pink-dark: #f194b8;    /* About Me / Mug Shot title strips */
-  --purple-dark: #9b8bf4;  /* assignment card title strips */
-  --purple-light: #d9e4ff; /* nav bar and footer */
-  --teal-light: #8dd2dd;   /* buttons */
-  --teal-dark: #00b4c5;    /* button hover */
-  --line: #cccccc;         /* thin borders */
-  --font: "Lato", Arial, sans-serif;
-}
-
-/* Smooth scrolling for my within-page links */
-html {
+/* ==========================================
+   Border box: padding and border stay inside
+   every element's width and height
+   ========================================== */
+* {
+  box-sizing: border-box;
   scroll-behavior: smooth;
 }
 
-* {
-  box-sizing: border-box;
-}
-
+/* ==========================================
+   Body
+   ========================================== */
 body {
-  font-family: var(--font);
+  font-family: "Lato", sans-serif;
+  color: #2b2340;
   background-color: #ffffff;
-  color: var(--ink);
-  line-height: 1.5;
 }
 
-/* Keep images inside their containers so there is no sideways scrolling */
-img {
-  max-width: 100%;
+/* ==========================================
+   Header
+   ========================================== */
+header {
+  display: grid;
+  grid-template-columns: 101px 1fr 44px;
+  align-items: end;
+  column-gap: 8px;
+  padding: 10px 0 10px 10px;
+  border-bottom: 1px solid #dddddd;
+}
+
+header img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+header span {
+  color: #2b2340;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+/* ==========================================
+   Navigation
+   ========================================== */
+nav {
+  display: none;
+  background-color: #d9e4ff;
+}
+
+nav.show {
   display: block;
 }
 
-/* ---------- HEADER ---------- */
-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--line);
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--ink);
+nav a {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #2b2340;
   text-decoration: none;
+  padding: 0.85rem 10px;
 }
 
-.brand img {
-  width: auto;
-  height: 56px;
+nav a:hover {
+  background-color: #b9c9f5;
 }
 
-.site-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-/* Hamburger button: I add the symbol with CSS content */
-#menu {
-  font-size: 2rem;
-  line-height: 1;
-  padding: 0.25rem 0.5rem;
+/* ==========================================
+   Hamburger
+   ========================================== */
+.hamburger {
   background: none;
   border: none;
-  color: var(--ink);
+  color: #2b2340;
   cursor: pointer;
+  font-size: 2rem;
+  font-family: monospace;
 }
 
-#menu::before {
-  content: "\2630"; /* ☰ hamburger */
+.hamburger::before {
+  content: "\2630";
 }
 
-/* When the menu is open, I switch to a close X */
-#menu.open::before {
-  content: "\2715"; /* ✕ close */
+.hamburger.show::before {
+  content: "\00d7";
 }
 
-/* Navigation is hidden on small screens until the hamburger is clicked */
-#nav {
-  grid-column: 1 / -1; /* full width under the logo */
-  display: none;
-  flex-direction: column;
-  margin: 0.5rem -1rem -0.5rem;
-  background-color: var(--purple-light);
-}
-
-#nav.open {
-  display: flex;
-}
-
-#nav a {
-  padding: 0.75rem 1rem;
-  color: var(--ink);
-  text-decoration: none;
-  border-top: 1px solid var(--line);
-}
-
-#nav a:hover,
-#nav a:focus {
-  background-color: #ffffff;
-}
-
-/* Wayfinding: the current link is bold */
-#nav a.active {
-  font-weight: 700;
-}
-
-/* ---------- MAIN ---------- */
+/* ==========================================
+   Main
+   ========================================== */
 main {
-  padding: 0 1rem 2rem;
+  margin: 10px;
 }
 
-main h1 {
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
   margin: 1rem 0;
 }
 
-/* A little space above each section when a link jumps to it */
-section {
-  scroll-margin-top: 1rem;
-}
-
-.about {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Boxes: thin border with a colored title strip */
-.box,
-.card {
-  border: 1px solid var(--line);
+/* ==========================================
+   Side by side: about me and mug shot
+   ========================================== */
+.sbs section {
+  border: 1px solid #cccccc;
   border-radius: 10px;
   overflow: hidden;
+  margin-bottom: 20px;
 }
 
-.box h2,
-.card h3 {
+.sbs h2 {
+  background-color: #f194b8;
+  color: #2b2340;
+  font-weight: 700;
+  font-size: 1.3rem;
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem;
   text-align: center;
 }
 
-.box h2 {
-  background-color: var(--pink-dark);
+.sbs p {
+  font-weight: 400;
+  margin: 1rem;
+  line-height: 1.5;
 }
 
-.purpose p {
-  margin: 0;
-  padding: 0.75rem 1rem;
-}
-
-.photo img {
+.sbs img {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.section-title {
-  margin: 0 0 1rem;
-}
-
-/* Assignment cards: one column on phones */
+/* ==========================================
+   Assignment cards
+   ========================================== */
 .cards {
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px 10px;
+  margin: 20px 0;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
+.cards section {
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  overflow: hidden;
   text-align: center;
 }
 
-/* I put the card title above the picture */
-.card h3 {
-  order: -1;
-  background-color: var(--purple-dark);
-}
-
-.card p {
+.cards h2 {
+  background-color: #9b8bf4;
+  color: #2b2340;
+  font-weight: 700;
+  font-size: 1.1rem;
   margin: 0;
-  padding: 0.75rem 1rem;
-  flex-grow: 1; /* keeps the buttons lined up */
+  padding: 0.5rem;
 }
 
-.card a {
-  margin: 0 1rem 1rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--teal-light);
-  color: var(--ink);
+.cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards p {
+  font-weight: 400;
+  margin: 1rem;
+  line-height: 1.4;
+}
+
+.cards a {
+  display: block;
+  background-color: #8dd2dd;
+  color: #2b2340;
   font-weight: 700;
   text-decoration: none;
+  padding: 0.6rem;
+  margin: 0 1rem 1rem;
   border-radius: 2rem;
 }
 
-.card a:hover,
-.card a:focus {
-  background-color: var(--teal-dark);
+.cards a:hover {
+  background-color: #00b4c5;
+  transform: translateY(2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* ---------- FOOTER ---------- */
-footer {
-  padding: 1.5rem 1rem;
-  background-color: var(--purple-light);
-  text-align: center;
-}
-
-footer h2 {
-  margin-top: 0;
-  font-size: 1.25rem;
-}
-
+/* ==========================================
+   Social media icons
+   ========================================== */
 .social {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 1rem;
+  column-gap: 8px;
 }
 
-.social a:hover,
-.social a:focus {
-  opacity: 0.7;
+.social img {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
-/* Visible focus ring for keyboard users */
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
+.social a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.social a:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+footer {
+  background-color: #d9e4ff;
+  padding: 1rem 0;
+  text-align: center;
+  font-weight: 300;
+  font-size: 0.75rem;
 }
